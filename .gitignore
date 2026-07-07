@@ -1,0 +1,15 @@
+# Docker volumes (если когда-нибудь переключите на bind-mounts)
+postgres_data/
+minio_data/
+
+# ОС/редакторы
+.DS_Store
+.idea/
+.vscode/
+
+# Python
+__pycache__/
+*.pyc
+
+# Логи
+*.log

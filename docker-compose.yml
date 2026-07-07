@@ -1,0 +1,77 @@
+version: "3.8"
+
+services:
+  # PostgreSQL — используется как:
+  #  1) метакаталог Iceberg (JDBC-каталог, база iceberg_catalog)
+  #  2) обычный OLTP-источник данных для демонстрации федеративного JOIN (таблица customers)
+  postgres:
+    image: postgres:15
+    container_name: postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: trino
+      POSTGRES_PASSWORD: trinopass
+      POSTGRES_DB: iceberg_catalog
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./postgres/init:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U trino -d iceberg_catalog"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # MinIO — S3-совместимое объектное хранилище для Iceberg-таблиц
+  minio:
+    image: minio/minio:latest
+    container_name: minio
+    restart: unless-stopped
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+    ports:
+      - "9000:9000"   # S3 API
+      - "9001:9001"   # Web UI
+    volumes:
+      - minio_data:/data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Одноразовый контейнер: создаёт бакеты в MinIO при первом запуске
+  mc:
+    image: minio/mc:latest
+    container_name: mc
+    depends_on:
+      - minio
+    entrypoint: >
+      /bin/sh -c "
+      until (mc alias set local http://minio:9000 minioadmin minioadmin) do echo 'waiting for minio...' && sleep 2; done;
+      mc mb -p local/warehouse;
+      mc mb -p local/raw;
+      echo 'buckets ready';
+      exit 0;
+      "
+
+  # Trino — SQL-движок, читает/пишет Iceberg-таблицы в MinIO и делает федеративные запросы к PostgreSQL
+  trino:
+    image: trinodb/trino:435
+    container_name: trino
+    restart: unless-stopped
+    depends_on:
+      - postgres
+      - minio
+      - mc
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./trino/catalog:/etc/trino/catalog
+
+volumes:
+  postgres_data:
+  minio_data:

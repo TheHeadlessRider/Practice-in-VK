@@ -74,34 +74,3 @@ docker exec -it trino trino --file /dev/stdin < sql/select_join.sql
 docker exec -it trino trino --file /dev/stdin < sql/time_travel.sql
 ```
 
-Либо интерактивно:
-
-```bash
-docker exec -it trino trino
-```
-
-и вставлять запросы из файлов вручную (для `time_travel.sql` сначала нужно посмотреть `snapshot_id`/`committed_at` первым запросом, затем раскомментировать и подставить значения во второй).
-
-**Важно про синтаксис Time Travel:** в презентации курса используется запись `FOR SYSTEM_TIME AS OF` — это синтаксис ANSI SQL/SQL Server. Реальный Trino использует `FOR TIMESTAMP AS OF` и `FOR VERSION AS OF`. В `sql/time_travel.sql` используется корректный для Trino синтаксис.
-
-## Что проверяет это задание (чек-лист Этапа 1)
-
-- [ ] Health-check каждого сервиса проходит (`healthcheck/check_all.sh`)
-- [ ] `CREATE TABLE ... WITH (type='iceberg')` — выполнено (`sql/create_table.sql`)
-- [ ] `INSERT` данных — выполнено (`sql/insert.sql`)
-- [ ] `SELECT` с `JOIN` (федеративный запрос Iceberg + PostgreSQL) — выполнено (`sql/select_join.sql`)
-- [ ] Time Travel запрос — выполнено (`sql/time_travel.sql`)
-- [ ] Скриншот MinIO UI с бакетами `warehouse`/`raw`
-- [ ] Скриншот Trino UI с выполненным запросом
-
-## Скриншоты
-
-_Добавьте сюда после запуска:_
-
-1. MinIO UI (localhost:9001) — список бакетов и файлов в `warehouse/demo/orders/`
-2. Trino UI (localhost:8080) — вкладка Query с выполненным `select_join.sql`
-
-## Известные ограничения
-
-- Стек рассчитан на локальную разработку/демонстрацию, не на продакшн (пароли в открытом виде, один узел каждого сервиса).
-- Версия `trinodb/trino:435` зафиксирована для воспроизводимости; при использовании другой версии некоторые свойства каталога (`hive.s3.*` vs `fs.native-s3.*`) могут отличаться — см. официальную документацию Trino под вашу версию.

@@ -1,4 +1,4 @@
-# Mini-Lakehouse — Домашнее задание, Этап 1
+# Mini-Lakehouse — ДЗ, 1 этап
 
 Локальный мини-стек Data Lakehouse на Docker Compose: Trino + Iceberg + MinIO (S3) + PostgreSQL (метакаталог + демо-OLTP-таблица для федеративного JOIN).
 

@@ -1,0 +1,22 @@
+[
+  {"event_id": "e-0001", "user_id": "u-771", "track_id": 1001, "event_type": "play", "event_ts": "2026-07-15T09:12:03", "city": "Stockholm", "device": "mobile"},
+  {"event_id": "e-0002", "user_id": "u-771", "track_id": 1001, "event_type": "like", "event_ts": "2026-07-15T09:15:40", "city": "Stockholm", "device": "mobile"},
+  {"event_id": "e-0003", "user_id": "u-204", "track_id": 1003, "event_type": "play", "event_ts": "2026-07-15T09:20:11", "city": "Austin", "device": "desktop"},
+  {"event_id": "e-0004", "user_id": "u-204", "track_id": 1003, "event_type": "skip", "event_ts": "2026-07-15T09:20:48", "city": "Austin", "device": "desktop"},
+  {"event_id": "e-0005", "user_id": "u-559", "track_id": 1005, "event_type": "play", "event_ts": "2026-07-15T10:01:22", "city": "London", "device": "mobile"},
+  {"event_id": "e-0006", "user_id": "u-559", "track_id": 1005, "event_type": "like", "event_ts": "2026-07-15T10:04:55", "city": "London", "device": "mobile"},
+  {"event_id": "e-0007", "user_id": "u-113", "track_id": 1005, "event_type": "play", "event_ts": "2026-07-15T10:10:07", "city": "Manchester", "device": "mobile"},
+  {"event_id": "e-0008", "user_id": "u-113", "track_id": 1006, "event_type": "play", "event_ts": "2026-07-15T10:14:29", "city": "Manchester", "device": "mobile"},
+  {"event_id": "e-0009", "user_id": "u-882", "track_id": 1007, "event_type": "play", "event_ts": "2026-07-15T11:02:15", "city": "Moscow", "device": "desktop"},
+  {"event_id": "e-0010", "user_id": "u-882", "track_id": 1007, "event_type": "like", "event_ts": "2026-07-15T11:05:33", "city": "Moscow", "device": "desktop"},
+  {"event_id": "e-0011", "user_id": "u-882", "track_id": 1008, "event_type": "play", "event_ts": "2026-07-15T11:09:02", "city": "Moscow", "device": "desktop"},
+  {"event_id": "e-0012", "user_id": "u-347", "track_id": 1009, "event_type": "play", "event_ts": "2026-07-15T12:30:44", "city": "Toronto", "device": "mobile"},
+  {"event_id": "e-0013", "user_id": "u-347", "track_id": 1009, "event_type": "skip", "event_ts": "2026-07-15T12:31:10", "city": "Toronto", "device": "mobile"},
+  {"event_id": "e-0014", "user_id": "u-905", "track_id": 1010, "event_type": "play", "event_ts": "2026-07-15T13:00:00", "city": "Vancouver", "device": "desktop"},
+  {"event_id": "e-0015", "user_id": "u-905", "track_id": 1010, "event_type": "like", "event_ts": "2026-07-15T13:03:21", "city": "Vancouver", "device": "desktop"},
+  {"event_id": "e-0016", "user_id": "u-271", "track_id": 1001, "event_type": "play", "event_ts": "2026-07-15T14:12:00", "city": "Gothenburg", "device": "mobile"},
+  {"event_id": "e-0017", "user_id": "u-271", "track_id": 1002, "event_type": "play", "event_ts": "2026-07-15T14:16:44", "city": "Gothenburg", "device": "mobile"},
+  {"event_id": "e-0018", "user_id": "u-408", "track_id": 1005, "event_type": "play", "event_ts": "2026-07-15T15:05:18", "city": "Bristol", "device": "mobile"},
+  {"event_id": "e-0019", "user_id": "u-408", "track_id": 1005, "event_type": "like", "event_ts": "2026-07-15T15:07:59", "city": "Bristol", "device": "mobile"},
+  {"event_id": "e-0020", "user_id": "u-630", "track_id": 1005, "event_type": "play", "event_ts": "2026-07-15T16:00:00", "city": "Leeds", "device": "desktop"}
+]
